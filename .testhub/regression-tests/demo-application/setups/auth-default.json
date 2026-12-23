@@ -1,0 +1,83 @@
+{
+  "id": "auth-default",
+  "name": "Signed in as the default user",
+  "type": "mobile",
+  "steps": [
+    {
+      "when": {
+        "op": "mobile.tap",
+        "with": {
+          "locator": {
+            "by": "accessibilityId",
+            "value": "open menu"
+          }
+        }
+      }
+    },
+    {
+      "and": {
+        "op": "mobile.tap",
+        "with": {
+          "locator": {
+            "by": "accessibilityId",
+            "value": "menu item log in"
+          }
+        }
+      }
+    },
+    {
+      "and": {
+        "op": "mobile.type",
+        "with": {
+          "locator": {
+            "by": "accessibilityId",
+            "value": "Username input field"
+          },
+          "text": "${secret:DEMO_APPLICATION_USERNAME}"
+        }
+      }
+    },
+    {
+      "and": {
+        "op": "mobile.type",
+        "with": {
+          "locator": {
+            "by": "accessibilityId",
+            "value": "Password input field"
+          },
+          "text": "${secret:DEMO_APPLICATION_PASSWORD}"
+        }
+      }
+    },
+    {
+      "and": {
+        "op": "mobile.hideKeyboard"
+      }
+    },
+    {
+      "and": {
+        "op": "mobile.tap",
+        "with": {
+          "locator": {
+            "by": "accessibilityId",
+            "value": "Login button"
+          }
+        }
+      }
+    }
+  ],
+  "ready": [
+    {
+      "then": {
+        "op": "mobile.expectVisible",
+        "with": {
+          "locator": {
+            "by": "accessibilityId",
+            "value": "products screen"
+          },
+          "timeoutMs": 30000
+        }
+      }
+    }
+  ]
+}

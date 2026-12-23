@@ -1,0 +1,72 @@
+{
+  "id": "mobile-auth-logout",
+  "name": "User can log out and sees the logged-out confirmation",
+  "type": "mobile",
+  "flow": "Authentication",
+  "tags": [
+    "mobile-all-flows"
+  ],
+  "restoreFrom": {
+    "setup": "auth-default",
+    "fresh": true
+  },
+  "steps": [
+    {
+      "given": {
+        "op": "mobile.launch"
+      }
+    },
+    {
+      "when": {
+        "op": "mobile.tap",
+        "with": {
+          "locator": {
+            "by": "accessibilityId",
+            "value": "open menu"
+          }
+        }
+      }
+    },
+    {
+      "and": {
+        "op": "mobile.tap",
+        "with": {
+          "locator": {
+            "by": "accessibilityId",
+            "value": "menu item log out"
+          }
+        }
+      }
+    },
+    {
+      "and": {
+        "op": "mobile.tap",
+        "with": {
+          "locator": {
+            "by": "id",
+            "value": "android:id/button1"
+          },
+          "fallbacks": [
+            {
+              "by": "text",
+              "value": "LOG OUT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "then": {
+        "op": "mobile.expectVisible",
+        "with": {
+          "locator": {
+            "by": "text",
+            "value": "You are successfully logged out."
+          },
+          "timeoutMs": 30000
+        }
+      }
+    }
+  ],
+  "priority": "medium"
+}
